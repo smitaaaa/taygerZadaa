@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaygerZadaa — Price List</title>
+<style>
+:root{
+  --bg:#0a0f1a; --card:#101624; --accent1:#1e6fff; --accent2:#3a9dff;
+  --text:#e6e6e9; --header:#fff; --card-shadow:0 4px 18px rgba(0,0,0,0.7);
+  --btn-shadow:0 2px 8px rgba(30,111,255,0.08);
+}
+body{margin:0;font-family:system-ui,Arial,sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;}
+body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;
+background: linear-gradient(rgba(10,15,26,0.6), rgba(10,15,26,0.6)),
+url('https://i.imgur.com/yPBRGBk.png') no-repeat center center/cover;
+opacity:0.85;z-index:-1;}
+
+/* Preloader */
+#preloader{
+  position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);
+  display:flex;justify-content:center;align-items:center;flex-direction:column;z-index:9999;
+  overflow:hidden;
+}
+#preloader .logo-wrapper{
+  width:120px;height:120px;display:flex;justify-content:center;align-items:center;
+  animation:logoSpin 1.5s ease infinite alternate;
+}
+#preloader .logo-wrapper img{
+  width:100px;height:100px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 30px rgba(30,111,255,0.8);
+}
+#preloader-text{
+  font-size:18px;font-weight:700;letter-spacing:1px;color:var(--accent2);margin-top:20px;opacity:0;
+  animation:fadeText 1s forwards 0.8s;
+}
+@keyframes logoSpin{
+  0%{transform:scale(0.8) rotate(0deg);}
+  50%{transform:scale(1.2) rotate(180deg);}
+  100%{transform:scale(1) rotate(360deg);}
+}
+@keyframes fadeText{from{opacity:0;}to{opacity:1;}}
+
+/* Container */
+.container{max-width:1200px;margin:30px auto;padding:20px;display:none;opacity:0;transition:opacity 1s ease;}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;background:rgba(10,15,26,0.6);backdrop-filter:blur(10px);padding:12px 18px;border-radius:12px;}
+.title-box{display:flex;align-items:center;gap:14px;}
+.title{font-size:40px;letter-spacing:1px;font-weight:800;color:var(--accent2);text-shadow:0 3px 12px #1e6fff;}
+.subtitle{font-size:18px;color: rgba(230,230,233,0.9);text-shadow:0 0 6px #3a9dff,0 0 10px rgba(30,111,255,0.3);font-weight:600;}
+.highlight{font-size:22px;font-weight:800;color:#fff;letter-spacing:1px;background:linear-gradient(90deg,var(--accent2),var(--accent1));padding:6px 14px;border-radius:10px;backdrop-filter:blur(6px);box-shadow:0 0 15px rgba(30,111,255,0.4);}
+.logo-circle{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid var(--accent1);box-shadow:0 0 12px rgba(30,111,255,0.6);transition:transform 0.4s,box-shadow 0.4s;}
+.logo-circle:hover{transform: scale(1.15) rotate(-5deg);box-shadow: 0 0 20px rgba(30,111,255,0.9);}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;justify-items:center;}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.3));
+  border-radius:14px;padding:16px;width:100%;max-width:270px;box-shadow:0 4px 18px rgba(0,0,0,0.7);border:2px solid rgba(30,111,255,0.25);
+  transform:translateY(40px) scale(0.95);opacity:0;
+  transition: all 0.6s ease, transform 0.3s ease;
+}
+.card.show{opacity:1;transform:translateY(0) scale(1);}
+.card:hover{transform:translateY(-6px) scale(1.05);box-shadow:0 12px 28px rgba(30,111,255,0.7);border-color: var(--accent2);}
+.card h3{font-size:22px;margin:0 0 14px;text-align:center;font-weight:900;letter-spacing:1px;padding-bottom:8px;border-bottom:1px solid rgba(30,111,255,0.13);border-radius:8px;background:transparent;color:#fff;text-shadow:0 4px 16px var(--accent2),0 0 2px #fff;}
+.features{font-size:15px;line-height:1.7;color:#e6e6e9;margin-bottom:12px;list-style:none;text-align:left;}
+.features li{padding:4px 0;position:relative;padding-left:28px;}
+.features li:before{content:"✓";position:absolute;left:0;color:var(--accent1);font-weight:bold;font-size:15px;top:2px;}
+.price{font-weight:900;font-size:22px;color:var(--accent1);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.price img{width:26px;height:26px;filter:drop-shadow(0 0 6px #3a9dff);background:transparent;}
+.btn{display:inline-block;padding:9px 18px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:1px;box-shadow:0 2px 8px rgba(30,111,255,0.08);transition: transform 0.3s, opacity 0.3s, background 0.3s;}
+.btn:hover{opacity:0.95;transform:scale(1.12) rotate(-2deg);background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#fff;}
+.row{display:flex;gap:18px;justify-content:center;margin-top:18px;flex-wrap:wrap;}
+footer{margin-top:40px;padding:18px;text-align:center;font-size:13px;color:rgba(230,230,233,0.6);border-top:1px solid rgba(255,255,255,0.1);}
+.socials{display:flex;justify-content:center;gap:24px;margin-top:10px;flex-wrap:wrap;}
+.social-link{display:flex;align-items:center;gap:6px;color:var(--accent2);text-decoration:none;font-weight:700;transition: transform 0.3s, color 0.3s;}
+.social-link span{color:#fff;letter-spacing:0.5px;}
+.social-link:hover{transform:scale(1.2) rotate(-3deg);color:var(--accent1);}
+.social-link img{width:28px;height:28px;filter:drop-shadow(0 0 4px rgba(30,111,255,0.5));border-radius:6px;transition: transform 0.3s;}
+.social-link:hover img{transform: scale(1.3);}
+
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.cards{grid-template-columns:repeat(1,1fr)}header{flex-direction:column;gap:10px;text-align:center}.title{font-size:28px}.card h3{font-size:20px}}
+</style>
+</head>
+<body>
+
+<div id="preloader">
+  <div class="logo-wrapper"><img src="https://i.imgur.com/u2Abi4E.png"></div>
+  <div id="preloader-text">Loading TaygerZadaa...</div>
+</div>
+
+<div class="container" id="page-content">
+  <header>
+    <div class="title-box">
+      <img src="https://i.imgur.com/u2Abi4E.png" alt="Logo" class="logo-circle">
+      <div>
+        <div class="title">TaygerZadaa</div>
+        <div class="subtitle">SENSI PC/MOBILE</div>
+      </div>
+    </div>
+    <div class="highlight">SENSI FF</div>
+  </header>
+
+  <section class="cards">
+    <article class="card"><h3>Windows Premium V1</h3>
+      <ul class="features"><li>High FPS</li><li>Smooth gameplay</li><li>Advanced AIM Head</li></ul>
+      <div class="price">500 <img src="https://i.imgur.com/2yvlylB.png"></div>
+      <a class="btn" href="https://www.instagram.com/tayger777x/" target="_blank">Buy Now</a>
+    </article>
+    <article class="card"><h3>Windows Premium V2</h3>
+      <ul class="features"><li>High FPS</li><li>Extra smoothness</li><li>Professional AIM Head</li></ul>
+      <div class="price">700 <img src="https://i.imgur.com/2yvlylB.png"></div>
+      <a class="btn" href="https://www.instagram.com/tayger777x/" target="_blank">Buy Now</a>
+    </article>
+    <article class="card"><h3>Optimized for Tayger</h3>
+      <ul class="features"><li>Strong FPS</li><li>No delay</li><li>Fast AIM</li></ul>
+      <div class="price">700 <img src="https://i.imgur.com/2yvlylB.png"></div>
+      <a class="btn" href="https://www.instagram.com/tayger777x/" target="_blank">Buy Now</a>
+    </article>
+  </section>
+
+  <div class="row">
+    <article class="card"><h3>Tayger Sensi on PC</h3>
+      <ul class="features"><li>Stable AIM</li><li>Extra Smoothness</li><li>Consistent AIM</li></ul>
+      <div class="price">1000 <img src="https://i.imgur.com/2yvlylB.png"></div>
+      <a class="btn" href="https://www.instagram.com/tayger777x/" target="_blank">Buy Now</a>
+    </article>
+    <article class="card"><h3>Tayger Sensi on Phone</h3>
+      <ul class="features"><li>Fast AIM</li><li>High FPS</li><li>Extra Smoothness</li></ul>
+      <div class="price">500 <img src="https://i.imgur.com/2yvlylB.png"></div>
+      <a class="btn" href="https://www.instagram.com/tayger777x/" target="_blank">Buy Now</a>
+    </article>
+  </div>
+
+  <footer>
+    <p>© 2025 TaygerZadaa — All rights reserved</p>
+    <div class="socials">
+      <a class="social-link" href="https://www.tiktok.com/@tayger_777x" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/3046/3046129.png"><span>@tayger_777x</span></a>
+      <a class="social-link" href="https://www.instagram.com/tayger777x" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"><span>@tayger777x</span></a>
+      <a class="social-link" href="https://discord.com/users/taygeralone" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png"><span>@taygeralone</span></a>
+    </div>
+  </footer>
+</div>
+
+<script>
+// Preloader hide + fade-in content
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  const content = document.getElementById('page-content');
+  preloader.style.display = 'none';
+  content.style.display = 'block';
+  setTimeout(()=>{content.style.opacity=1;},50);
+
+  // Animate cards sequentially on load
+  const cards = document.querySelectorAll('.card');
+  cards.forEach((card,i)=>{
+    setTimeout(()=>{card.classList.add('show');}, i*200);
+  });
+
+  // Scroll Animation
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+      }
+    });
+  }, {threshold:0.2});
+
+  cards.forEach(card => observer.observe(card));
+});
+</script>
+</body>
+</html>
